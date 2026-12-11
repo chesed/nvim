@@ -1,0 +1,21 @@
+return {
+   "nvim-telescope/telescope-bibtex.nvim",
+   dependencies = { "nvim-telescope/telescope.nvim" },
+   config = function()
+      local telescope = require("telescope")
+
+      -- Configure bibtex settings
+      telescope.setup({
+         extensions = {
+            bibtex = {
+               global_files = { "/home/tommy/texmf/bibtex/bib/Zotero.bib" },
+               search_keys = { "author", "year", "title" },
+               citation_format = "{{author}} ({{year}}), {{title}}.",
+            },
+         },
+      })
+
+      -- Force Telescope to load the bibtex extension module
+      telescope.load_extension("bibtex")
+   end,
+}

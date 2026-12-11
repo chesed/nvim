@@ -1,0 +1,649 @@
+# -- MY SNIPPETS --
+#
+# Type in Greek
+snippet greek "Greek Text" b
+ \el{${1:λόγοι}}
+# 
+snippet retcs-verse-subsection "RETCS EXEGESIS VERSE SUBSECTION" b
+  %% ------------ NEW VERSE ------------ %%
+  \subsection{${1:reference}} % todo: not researched or footnoted
+  \begin{scripture}[][style=subsection] 
+    ${2:ESV-text}
+    \end{scripture}
+  \begin{scripture}[][language=greek,noindent,style=greek]
+    ${3:Greek-text} 
+    \end{scripture}
+  \mytranslation{
+    \begin{scripture}[][noindent,style=TOV]
+    ${4:My-text}
+    \end{scripture}} 
+  % ---- END
+  % ***Begin introductory comments, including any comments on syntax, here. Please begin this paragraph without an indent or a run-in heading.
+
+  Introductory comments
+
+  %***When commenting on a specific word or phrase from the verse, begin the paragraph with the ESV, followed by the THGNT in parentheses. If you would like to emphasize a Greek word, you may use the _GreekBold character style.
+
+  \subsubsection{phrase}\ (\el{λογος}): Comments
+  %
+  %
+#
+# Add phrase in english and greek for comment
+snippet retcs-phrase "RETCS EXEGESIS PHRASE" b
+  \subsubsection{${1:English Phrase}}\ (\el{${2:Greek Phrase}}):\ 
+#
+# Fix This- Citation/Research needed
+snippet fixme "Annotation- Fix This" b
+ \fixthis{${1:citation needed}}
+  
+
+# Personal notes (in checkbox format)
+snippet notes-list "Hidable Annotations in Checklist Form" b
+    % --- NOTES --- %
+    \mynotes{\begin{description}
+      \item \lbrack o\rbrack \; ${1:unchecked}
+      \end{description}
+    }
+#
+snippet notes-list-item "New (unchecked) item for Checklist Annotations" b
+      \item \lbrack ${1:x,o,?}\rbrack \; ${2:text}
+#
+# -- TEMPLATES
+snippet academic-standards "Settings for academic papers, languages" b
+  %----------------------------------------------------------------------------------------
+  % FONTS and LANGUAGES: TYPING IN ACADEMIC AND BIBLICAL LANGUAGES
+  %----------------------------------------------------------------------------------------
+  %
+  \usepackage[bidi=basic,english]{babel} % bidi provides bidirectional support
+  \usepackage[maxlevel=4,debug]{csquotes}
+    \MakeOuterQuote{"}
+    \MakeInnerQuote{´}
+  \babelprovide[import=en-US,main]{american}
+  \babelprovide[import=he]{hebrew}
+  \babelprovide[import=el]{polutonikogreek}
+
+  % font support
+  \babelfont{rm}{Times New Roman} % sets default font to variable
+  \babelfont[hebrew]{rm}{SBL BibLit}
+  \babelfont[polutonikogreek]{rm}{SBL BibLit}
+  \newcommand{\el}[1]{\begin{otherlanguage}{polutonikogreek}#1\end{otherlanguage}{}}
+  \newcommand{\he}[1]{\begin{otherlanguage}{hebrew}#1\end{otherlanguage}{}}
+  %----------------------------------------------------------------------------------------
+  % CITATIONS AND REFERENCES 
+  %----------------------------------------------------------------------------------------
+  %
+  \usepackage[style=sbl,backend=biber,citepages=permit,url=false,doi=false]{biblatex}
+  \addbibresource{~/texmf/bibtex/bib/Zotero.bib} % location of Zotero Bib File. Relative path needed for compilation, not sure why
+  %\addglobalbib{~/texmf/bibtex/bib/Zotero.bib} % absolute path needed for LSP/autocomplete, but not sure why
+  %
+  %----------------------------------------------------------------------------------------
+  %   STYLE AND FORMATTING
+  %----------------------------------------------------------------------------------------
+  %
+  % Include packages that allow formatting modification
+  \usepackage[dvipsnames]{xcolor} % Easily describe custom colors
+  %\usepackage{titlesec} % Allows modification of title formatting
+  \usepackage{enumitem} % Allows control of lists
+
+  % Defines a list type I like
+  \newlist{pointyparagraphs}{enumerate}{3}
+    \setlist[pointyparagraphs, 1]
+      {
+        label=(\bfseries\arabic*),
+        wide=\parindent,
+        parsep=0ex,
+        topsep=1ex
+      }
+    \newcommand\pp[1]{\item{\bfseries#1:}}
+
+  %---------------------------------------------------------------------------------------- 
+  % QUALITY OF LIFE IMPROVEMENTS
+  %----------------------------------------------------------------------------------------
+  %
+  % Commands for personal notes and other items that won't be included in final draft
+  \usepackage{lipsum} % create dummy text
+  \newcommand{\mytranslation}[1]{#1} % tag my translations but can remove them later by replacing #1 with \vspace{12pt}
+  \newcommand{\mynotes}[1]{\textcolor{CadetBlue} % a command which does nothing with the input, useful for notes that you don't want to print.
+    {
+    #1 % comment/uncomment this line to hide/display the notes
+    }%\ignorespaces
+    }% 
+  \newcommand{\fixthis}[1]{\textcolor{RawSienna}{#1}} % marks the text as needing to be replaced or modified during editing. 
+  \usepackage{marginnote}
+  \renewcommand*{\raggedrightmarginnote}{}
+  \renewcommand*{\marginfont}{\color{RawSienna}\ttfamily\scriptsize\setstretch{0.75}}
+  \renewcommand*{\marginnotevadjust}{\parskip}
+  \newcommand{\rmn}[1]{\marginnote{#1}}
+  \newcommand{\lmn}[1]{\reversemarginpar\marginnote{#1}}
+
+
+snippet turabian "Create a Turabian Document" b
+  % !TEX program = lualatex
+  % (required for fonts)
+  
+  \documentclass[12pt,noraggedright]{tommy-turabian} % uses a very modest modification of the standard turabian template that sets @afterindentfalse. Needs to be in texmf folder
+  %\setstretch{1.0} % Uncomment for single spacing
+  %
+  % -----------------------
+  % -- PREAMBLE MATERIAL --
+  % -----------------------
+  % 
+  %
+  %
+  % --------------------------
+  %	-- DOCUMENT STARTS HERE --
+  % --------------------------
+  %
+  \title{Title}
+  \subtitle{Subtitle}
+  \author{Thomas Keene \\ Reformed Theological Seminary \\ tkeene@rts.edu | twitter.com/tommykeene | signandshadow.com }
+  \date{Last updated: \today}
+  \submissioninfo{Line 1 \\ Line 2 \\ Line 3}
+  \course{}
+
+  \begin{document}
+
+  \maketitle
+
+  \setcounter{tocdepth}{3} % uncomment to include subsections and subsubsections
+  \tableofcontents
+  \clearpage
+
+  %----------------------------------------------------------------------------------------
+  %	INTRODUCTION
+  %----------------------------------------------------------------------------------------
+  %
+
+snippet sermon "Standard Sermon with First-Page Outline" b 
+  % !TEX program = lualatex
+  % (required for fonts)
+
+  \documentclass[]{sermon}
+  \usepackage[layout=true,bg=none,nomultitoc]{dnd}
+  %\setstretch{1.0} % Uncomment for single spacing
+  %\setcounter{secnumdepth}{0}
+  %
+  % -----------------------
+  % -- PREAMBLE MATERIAL --
+  % -----------------------
+  % 
+  %
+  %
+  % -----------------------
+  % --    SERMON TOC     --
+  % -----------------------
+  % Remove dots and numbers for toc
+  \usepackage{tocloft}
+  \renewcommand{\cftdot}{}
+  \cftpagenumbersoff{section}
+  \cftpagenumbersoff{subsection}
+  \cftpagenumbersoff{subsubsection}
+
+  % Add quotes to ToC
+  \newcommand{\iquote}[1]{%
+    \begin{quote}
+      \addcontentsline{toc}{subsection}{#1}
+      #1
+    \end{quote}
+  }
+
+  %----------------------------------------------------------------------------------------
+  % DOCUMENT STARTS HERE
+  %----------------------------------------------------------------------------------------
+
+  % ----- SERMON TITLE AND DETAILS
+  \renewcommand{\SermonTitle}{TITLE}
+  \renewcommand{\SermonText}{TEXT}
+  \renewcommand{\Preacher}{Thomas Keene \ Reformed Theological Seminary \ tkeene@rts.edu | twitter.com/tommykeene | signandshadow.com }
+  \renewcommand{\DeliveryDate}{DATE}
+  \renewcommand{\DeliveryLocation}{CHURCH}
+
+  % ----- SERMON SUMMARY
+  \renewcommand{\thesis}{}
+  \renewcommand{\fcf}{}
+  \renewcommand{\xf}{}
+  \renewcommand{\keyscriptures}{}
+  \renewcommand{\beads}{}
+
+  \begin{document}
+  \twocolumn
+  \PrintSermonHeader
+  \PrintSummaryTable
+  \tableofcontents
+
+  % \onecolumn
+  \clearpage 
+  %
+  % -----------------
+  % -- ORIENTATION --
+  % -----------------
+  %
+
+snippet commented-heading "Add Comments Seperator for Redability"
+  %
+  % -----------------
+  % -- ORIENTATION --
+  % -----------------
+  %
+
+snippet chapter-template "Start a New Chapter"
+  %  Tex Root = ../main.tex
+  \chapter{TITLE}\label{ch:SHORTTITLE} % and persuade; need to make that distinction
+    \sectionsubtitle{SUBTITLE}
+    \begin{epigraph}{AUTHOR}
+      QUOTE
+    \end{epigraph}%
+  %
+  %
+
+# -- DEFAULT SNIPPETS --
+#
+# new glossary entry
+snippet gloss "Glossary Entry"  b
+	\newglossaryentry{${1:entry}}{
+			name = {${2:name}},
+			symbol = {\ensuremath{${3:symbol}}},
+			description = {${4:description}}
+	}
+#
+
+
+# beamer frame enviornment
+snippet frame "Beamer Frame" b
+	\begin{frame}
+
+		\textbf{${1:label}} ${2:claim}
+		\vspace{.2in}
+		\pause
+
+
+	\end{frame}
+
+	%%% -------------------------------------------------------
+#
+
+
+
+
+# beamer item enviornment
+snippet bemit "Beamer Item" b
+	\textbf{${1:label}} ${2:claim}
+	\vspace{.2in}
+	\pause
+#
+
+
+# Ttheorem enviornment
+snippet Tthm "Ttheorem" b
+	\vspace{.05in}
+	\begin{Tthm} \label{${1:label}}
+		${2:claim}
+	\end{Tthm}
+
+	\begin{proof}
+		${0}
+    \qed
+	\end{proof}
+#
+
+
+# Mtheorem enviornment
+snippet Mthm "Mtheorem" b
+	\vspace{.05in}
+	\begin{Mthm} \label{${1:label}}
+		${2:claim}
+	\end{Mthm}
+
+	\begin{proof}
+		${0}
+    \qed
+	\end{proof}
+#
+
+
+# Ctheorem enviornment
+snippet Cthm "Ctheorem" b
+	\vspace{.05in}
+	\begin{Cthm} \label{${1:label}}
+		${2:claim}
+	\end{Cthm}
+
+	\begin{proof}
+		${0}
+    \qed
+	\end{proof}
+#
+
+
+# Rtheorem enviornment
+snippet Rthm "Rtheorem" b
+	\vspace{.05in}
+	\begin{Rthm} \label{${1:label}}
+		${2:claim}
+	\end{Rthm}
+
+	\begin{proof}
+		${0}
+    \qed
+	\end{proof}
+#
+
+
+# Ltheorem enviornment
+snippet Lthm "Ltheorem" b
+	\vspace{.05in}
+	\begin{Lthm} \label{${1:label}}
+		${2:claim}
+	\end{Lthm}
+
+	\begin{proof}
+		${0}
+    \qed
+	\end{proof}
+#
+
+
+# Ptheorem enviornment
+snippet Pthm "Ptheorem" b
+	\vspace{.05in}
+	\begin{Pthm} \label{${1:label}}
+		${2:claim}
+	\end{Pthm}
+
+	\begin{proof}
+		${0}
+    \qed
+	\end{proof}
+#
+
+
+# Dtheorem enviornment
+snippet Dthm "Dtheorem" b
+	\vspace{.05in}
+	\begin{Dthm} \label{${1:label}}
+		${2:claim}
+	\end{Dthm}
+
+	\begin{proof}
+		${0}
+    \qed
+	\end{proof}
+#
+
+
+# custom theorem enviornment
+snippet customthm "Custom Theorem" b
+	\vspace{.1in}
+	\begin{customthm}{(${1:label})}
+		${2:claim}
+	\end{customthm}
+
+	\begin{Answer}
+		${0}
+    \qed
+	\end{Answer}
+#
+
+
+# factoidbox enviornment
+snippet factoidbox "Factoid Box" b
+	\label{rule:${2:$1}}
+	\factoidbox{
+		\textbf{(${1:name})} ${0}
+	}
+#
+
+# framed text enviornment
+snippet textbox "Text Box" b
+	\begin{tcolorbox}
+		${0}
+	\end{tcolorbox}
+#
+
+# new command
+snippet qt "New Command" b
+	\qt{${1:\forall}}{${2:\alpha}}${0}
+#
+
+# new command
+snippet qte "New Command" b
+	\qt{${1:\exists}}{${2:\alpha}}${0}
+#
+
+# new command
+snippet nc "New Command" b
+	\newcommand{${1:cmd}}[${2:opt}]{${3:realcmd}} ${0}
+#
+
+#usepackage
+snippet up "Use Package" b
+	\usepackage${1}{${2:package}} ${0}
+#
+
+# \begin{}...\end{}
+snippet begin "Begin End"
+	\begin{${1:env}}
+		${2:${VISUAL}}
+	\end{$1}${0}
+#
+
+# Align(ed)
+snippet align "Align Env" b
+	\begin{align${1:ed}}
+		\label{${2:name}}
+		${0}
+	\end{align$1}
+#
+
+# Quote
+snippet quote "Quotation" b
+	\vspace{-.1in}
+	\begin{quote}\singlespacing\small
+		${0}
+		\hfill(p.~${1})
+	\end{quote}
+	\vspace{.1in}
+#
+
+# Labelalign
+snippet labelalign "Label Align" b
+	\vspace{.05in}
+	\begin{labelalign} %\small\onehalfspacing
+		\item[${2:\it} ${3:Label:}] ${0}
+	\end{labelalign}
+	\vspace{.05in}
+#
+
+# Enumerate
+snippet enum "Enumerate" b
+	\begin{enumerate}
+		\item[${1:\it }${2}:] ${0}
+	\end{enumerate}
+#
+
+# Itemize
+snippet item "Itemize" b
+	\begin{itemize}
+		\item[${1:\it} ${2:Label:}] ${0}
+	\end{itemize}
+#
+
+#Item
+snippet i "Item"
+	\item[${1:\it} ${2}:] ${0}
+#
+
+# Cases
+snippet case "Cases" 
+	${1:LHS}=	
+	\begin{cases}
+		${2:Value}, &\text{ if } ${3:case}\\
+		${4:Value}, &\text{ otherwise.} ${5:otherwise}.
+	\end{cases}${0}
+#
+
+# Section
+snippet sec "Section" b
+	\section{${1:Name}}%
+		\label{sec:${2:$1}}
+		${0}
+#
+
+# Sub Section
+snippet sub "Sub Section" b
+	\subsection{${1:Name}}%
+		\label{sub:${2:$1}}
+		${0}
+#
+
+# Sub Sub Section
+snippet ssub "Sub Sub Section" b
+	\subsubsection{${1:Name}}%
+		\label{sub:${2:$1}}
+		${0}
+#
+
+# Link to section with custom text
+snippet hypref "Hyperreference" b
+   \hyperref[${1:Target}]{${2:Custom Text}}
+ e
+#Formating text: italic, bold, underline, small capital, emphase ..
+snippet it "Italics" wi
+	\textit{${1}}${0}
+#
+
+snippet tt "Teletype" wi
+	\texttt{${1}}${0}
+#
+
+snippet bf "Bold" wi
+	\textbf{${1}}${0}
+#
+
+snippet sc "Small Caps" wi
+	\textsc{${1}}${0}
+#
+
+snippet tsub "Subscripted" i
+	\textsubscript{${1}}${0}
+#
+
+snippet tsup "Superscripted" i
+	\textsuperscript{${1}}${0}
+#
+
+#Math font
+snippet mf "Mathfrak" w
+	\mathfrak{${1}}${0}
+#
+
+snippet mc "Mathcal" w
+	\mathcal{${1}}${0}
+#
+
+snippet ms "Mathscr" w
+	\mathscr{${1}}${0}
+#
+
+snippet aref "Bold Ref" w
+	\textbf{\aref{${1:Ref}}}${0}
+#
+
+snippet bref "Bold Ref" w
+	\textbf{\ref{${1:Ref}}}${0}
+#
+
+snippet eref "Double Ref" w
+	\eref{${1}}{${2}}${0}
+#
+
+#misc
+snippet fproof "Footnote Proof" bi
+	\footnote{\textit{Proof:} ${1:Begin} \qed}${0}
+#
+
+snippet lab "Label" wi
+	\label{${1:LABEL}}${0}
+#
+
+snippet fn "Footnote" wi
+	\footnote{${1:FOOTNOTE}}${0}
+#
+
+snippet fig "Figure environment" b
+	\begin{figure}
+	\begin{center}
+		\includegraphics[scale=${1}]{Figures/${2}}
+	\end{center}
+	\caption{${3}}
+	\label{fig:${4}}
+	\end{figure}
+	${0}
+#
+
+snippet tikz "Tikz environment" b
+	\begin{figure}[htpb]
+	\begin{center}
+	\begin{tikzpicture}[scale=${1:1}, transform shape]
+		${2}
+	\end{tikzpicture}
+	\end{center}
+	\caption{${3}}%
+	\label{fig:${4}}
+	\end{figure}
+	${0}
+
+snippet rule "Rule" bi
+	\factoidbox{
+	\begin{Rthm} \label{rule:${4:label}}
+		\textbf{($${1:\boldsymbol}${2:SYM}$${3:IE})}~~ ${0:${VISUAL}}
+	\end{Rthm}
+	}
+
+snippet lemma "Lemma" bi
+	\begin{Lthm} \label{lemma:${1:label}}
+		${0:${VISUAL}}
+	\end{Lthm}
+  \vspace{-.2in}
+
+snippet prop "Proposition" bi
+	\begin{Pthm} \label{${1:label}}
+		${0:${VISUAL}}
+	\end{Pthm}
+
+snippet thrm "Theorem" bi
+	\begin{theorem} \label{${1:label}}
+		${0:${VISUAL}}
+	\end{theorem}
+
+snippet prf "Proof" bi
+	\begin{quote} 
+		\textit{Proof:}
+		${0:${VISUAL}}
+		\qed
+	\end{quote}
+
+snippet def "Definition" bi
+	\begin{definition}[$1]
+		${0:${VISUAL}}
+	\end{definition}
+
+snippet prob "Problem" bi
+	\begin{problem}[$1]
+		${0:${VISUAL}}
+	\end{problem}
+
+snippet corl "Corollary" bi
+	\begin{corollary}[$1]
+		${0:${VISUAL}}
+	\end{corollary}
+
+snippet example "Example" bi
+	\begin{example}[$1]
+		${0:${VISUAL}}
+	\end{example}
+
+
+
+
+

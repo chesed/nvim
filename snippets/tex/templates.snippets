@@ -1,0 +1,478 @@
+
+# ---- TEMPLATES ----
+snippet template-handout "Template for Handouts with Alternating Tex Boxes" bidi
+   %!TEX program = lualatex
+   \documentclass[11pt]{article}
+
+   % --- Packages ---
+   \usepackage[letterpaper,margin=0.5in,top=0.5in,bottom=0.5in]{geometry}
+   \usepackage{multicol}
+   \usepackage{fontspec}
+   \usepackage{xcolor}
+   \usepackage{lettrine}
+   \usepackage{titlesec}
+   \usepackage[most]{tcolorbox}
+   \usepackage{enumitem}
+   \usepackage{wrapstuff}
+   \usepackage{scripture}
+   \usepackage{ragged2e}
+   \usepackage[maxlevel=4]{csquotes}
+   \MakeOuterQuote{"}
+   \MakeInnerQuote{´}
+
+
+   % --- Antique Styling ---
+   \setmainfont{EB Garamond}
+   \newfontfamily\headerfont{Cinzel Decorative}
+
+   \definecolor{parchment}{HTML}{F5E6C8}
+   \definecolor{ink}{HTML}{2B1B0E}
+   \definecolor{accent}{HTML}{822433} % RTS Burgundy
+   \definecolor{silver}{HTML}{A8A8A8} % Simple Silver
+
+   \newfontfamily\initfont{Acorn}
+   \renewcommand{\LettrineFontHook}{\initfont\color{accent}}
+
+   \color{ink}
+   \pagenumbering{gobble}
+   %\raggedright
+
+   % --- Title & Section Formatting ---
+   \titleformat{\section}{\large\headerfont\color{accent}}{}{0em}{}[\titlerule]
+   \titlespacing*{\section}{0pt}{2.5ex}{2.5ex}
+   \titleformat{\subsection}{\normalsize\headerfont\color{accent}}{}{0em}{}
+   \titlespacing*{\subsection}{0pt}{1ex}{0.2ex}
+   \titleformat{\subsubsection}[runin]{\bfseries\scshape\color{accent}}{}{0em}{}
+   \titlespacing*{\subsubsection}{0pt}{1ex}{0.5em}
+
+   % --- Alternating Side Logic ---
+   \newcounter{altcount}
+   \stepcounter{altcount}
+   \newcommand{\wsopts}[1]{type=figure, hsep=1.2em, vsep=0pt, #1, width=0.42\textwidth}
+
+   % --- Box Style: Antique Scroll (Burgundy) ---
+   \newcommand{\antiquebox}[2]{%
+      \stepcounter{altcount}%
+      \ifodd\value{altcount}\def\side{l}\else\def\side{r}\fi
+      \edef\temp{\noexpand\begin{wrapstuff}[\wsopts{\side}]}%
+      \temp
+      \begin{tcolorbox}[
+         enhanced,
+         colback=parchment,
+         colframe=accent,
+         boxrule=1pt,
+         arc=3pt,
+         left=4pt, right=4pt, top=6pt, bottom=4pt,
+         fonttitle=\headerfont\bfseries\small,
+         title=#1,
+         attach boxed title to top center={yshift=-2mm},
+         boxed title style={colback=accent, arc=2pt},
+         fontupper=\footnotesize\itshape\justify,
+            before upper={\setlength{\parindent}{0pt}} % Fix indentation 
+      ]
+         #2
+      \end{tcolorbox}
+      \end{wrapstuff}
+   }
+
+   % --- Box Style: Simple Silver (Minimalist) ---
+   \newcommand{\silverbox}[2]{%
+      \stepcounter{altcount}%
+      \ifodd\value{altcount}\def\side{l}\else\def\side{r}\fi
+      \edef\temp{\noexpand\begin{wrapstuff}[\wsopts{\side}]}%
+      \temp
+      \begin{tcolorbox}[
+         enhanced,
+         colframe=silver,
+         boxrule=0.6pt,
+         sharp corners,
+         left=4pt, right=4pt, top=6pt, bottom=4pt,
+         fonttitle=\headerfont\footnotesize,
+         title=#1,
+         coltitle=ink,
+         attach boxed title to top left={xshift=2mm, yshift=-2mm},
+         boxed title style={colback=white, boxrule=0.4pt, colframe=silver},
+         fontupper=\footnotesize\justify,
+         before upper={\setlength{\parindent}{0pt}} % Fix indentation   
+      ]
+         #2
+      \end{tcolorbox}
+      \end{wrapstuff}
+   }
+
+   \newcommand{\handoutheader}[2]{%
+      \begin{center}
+         {\Huge\headerfont #1} \\
+         \vspace{0.2em}
+         {\large #2} \\
+         \vspace{0.2em}
+         \rule{0.4\linewidth}{0.4pt}
+      \end{center}
+   }
+
+   \newcommand{\scriptureblock}[2]{%
+      \begin{scripture}[#1]
+         #2
+      \end{scripture}
+   }
+
+   % --- List Styling ---
+   \setlength{\parindent}{0pt}
+   \newlist{pointyparagraphs}{enumerate}{3}
+   \setlist[pointyparagraphs, 1]
+      {
+         label=\arabic*.,
+         wide=0pt,
+         leftmargin=1.2em,
+         parsep=1ex,
+         topsep=1ex
+      }
+   \newcommand\pp[1]{\item \textbf{#1:}}
+
+   % --- Custom Commands ---
+   \renewcommand{\l}[2]{\lettrine[lines=3, findent=2pt, nindent=0pt]{\color{accent}#1}{#2}}
+
+   % --- BEGIN DOCUMENT ---
+   \begin{document}
+
+   \handoutheader{Supplement Your Faith...with Love}{2 Peter 1:5-7}
+
+snippet template-academic-book "Book Template (deprecated)" b
+   %-----------------------------------------------------------------------------------------
+   % INITIAL SETTINGS FOR CLASS ETC
+   %-----------------------------------------------------------------------------------------
+   \documentclass[
+   12pt,
+   twoside,
+   chapterprefix=false,
+   headings=unnumbered % Natively removes numbers from all chapters, sections, and subsections
+   ]{scrbook}
+
+   \usepackage[dvipsnames]{xcolor}
+   \usepackage{enumitem}
+   \usepackage[
+   letterpaper,
+   inner=1in,
+   outer=1in,
+   vmargin=1in,
+   marginparwidth=0.85in,
+   marginparsep=0.075in
+   ]{geometry}
+   \setcounter{secnumdepth}{-2} % Forces absolute unnumbered sections globally
+   \setlength{\parindent}{0.5in}
+
+   %--------------------------------------------------------------
+   % CONFORMING TO RETCS STYLE GUIDES (Best so Far)   %--------------------------------------------------------------
+   \usepackage{scripture}
+   \scripturestyle{greek}{language=polytonicgreek}
+   \scripturestyle{TOV}{font=\sbox0,belowskip=0pt,aboveskip=0pt}
+   \scripturestyle{subsection}{noindent,font=\bfseries, aboveskip=0pt}
+
+   \newcommand\sectionsubtitle[1]{{\vspace*{6pt}\begin{center}\Large #1 \end{center}\vspace*{6pt}}}
+   \newcommand\lvl[1][2em]{\hspace*{#1}}
+
+   % Override default scrbook headings; all black, serif
+   \renewcommand*{\raggedchapter}{\centering}
+   \addtokomafont{disposition}{\rmfamily\bfseries\normalsize\color{black}}
+   \addtokomafont{subsection}{\rmfamily\bfseries\normalsize\color{black}}
+   \addtokomafont{subsubsection}{\rmfamily\bfseries\normalsize\color{black}}
+
+   % Spacing for section, subsection, subsubsection
+   \RedeclareSectionCommand[
+   runin=false,
+   beforeskip=-1.5\baselineskip, % Negative value tells KOMA to suppress paragraph indentation on the first line after the heading
+   afterskip=1sp                 % 1sp is the smallest possible LaTeX dimension. It forces a 0pt vertical gap without breaking layout tracking
+   ]{subsection}
+
+   \RedeclareSectionCommand[
+   runin=true,                   % Forces the text to stay on the same line as the heading
+   beforeskip=-1\baselineskip,   % 1 line baseline space above the header
+   afterskip=1ex                 % Exact 1ex horizontal gap before your paragraph text starts
+   ]{subsubsection}
+snippet template-turabian "Create a Turabian Document" b
+  % !TEX program = lualatex
+  % (required for fonts)
+  
+  \documentclass[12pt,noraggedright]{tommy-turabian} % uses a very modest modification of the standard turabian template that sets @afterindentfalse. Needs to be in texmf folder
+  %\setstretch{1.0} % Uncomment for single spacing
+  %
+  % -----------------------
+  % -- PREAMBLE MATERIAL --
+  % -----------------------
+  % \usepackage[allnotes]{tommy-tools} % collection of settings, packages, and nifty tools that I use in most documents
+  %
+  % --------------------------
+  % -- DOCUMENT STARTS HERE --
+  % --------------------------
+  \title{Title}
+  \subtitle{Subtitle}
+  \author{Thomas Keene \\ Reformed Theological Seminary \\ tkeene@rts.edu | twitter.com/tommykeene | signandshadow.com }
+  \date{Last updated: \today}
+  \submissioninfo{Line 1 \\ Line 2 \\ Line 3}
+  \course{}
+
+  \begin{document}
+
+  \maketitle
+
+  \setcounter{tocdepth}{3} % uncomment to include subsections and subsubsections
+  \tableofcontents
+  \clearpage
+
+  %---------------
+  %	INTRODUCTION
+  %---------------
+  %
+
+snippet template-sermon "Standard Sermon with First-Page Outline" b
+   % !TEX program = lualatex
+   % (required for fonts)
+
+   \documentclass[]{sermon}
+   \usepackage[layout=true,bg=none,nomultitoc]{dnd}
+   %\setstretch{1.0} % Uncomment for single spacing
+   %\setcounter{secnumdepth}{0}
+   %
+   % -----------------------
+   % -- PREAMBLE MATERIAL --
+   % -----------------------
+   % \usepackage[allnotes]{tommy-tools} % collection of settings, packages, and nifty tools that I use in most documents
+   %
+   % -----------------------
+   % --    SERMON TOC     --
+   % -----------------------
+   % Remove dots and numbers for toc
+   \usepackage{tocloft}
+   \renewcommand{\cftdot}{}
+   \cftpagenumbersoff{section}
+   \cftpagenumbersoff{subsection}
+   \cftpagenumbersoff{subsubsection}
+
+   % Add quotes to ToC
+   \newcommand{\iquote}[1]{%
+      \begin{quote}
+         \addcontentsline{toc}{subsection}{#1}
+         #1
+      \end{quote}
+   }
+
+   %--------------------------
+   % DOCUMENT STARTS HERE
+   %--------------------------
+
+   % ----- SERMON TITLE AND DETAILS
+   \renewcommand{\SermonTitle}{TITLE}
+   \renewcommand{\SermonText}{TEXT}
+   \renewcommand{\Preacher}{Thomas Keene \ Reformed Theological Seminary \ tkeene@rts.edu | twitter.com/tommykeene | signandshadow.com }
+   \renewcommand{\DeliveryDate}{DATE}
+   \renewcommand{\DeliveryLocation}{CHURCH}
+
+   % ----- SERMON SUMMARY
+   \renewcommand{\thesis}{}
+   \renewcommand{\fcf}{}
+   \renewcommand{\xf}{}
+   \renewcommand{\keyscriptures}{}
+   \renewcommand{\beads}{}
+
+   \begin{document}
+   \twocolumn
+   \PrintSermonHeader
+   \PrintSummaryTable
+   \tableofcontents
+
+   % \onecolumn
+   \clearpage 
+   %
+   % -----------------
+   % -- ORIENTATION --
+   % -----------------
+   %
+   % -----------------------------------
+   % Notes
+   % -----------------------------------
+   \addtocontents{toc}{\protect\setcounter{tocdepth}{-2}} % Keeps these sections out of the TOC
+   \section{Notes}
+   \subsection{Questions} \label{sub:Questions}
+   \begin{description}
+      \item[CH:vv] QUESTION
+      \item 
+   \end{description}
+
+   \subsection{Research} \label{sub:Research}
+   \begin{description}
+      \item[CH:vv] COMMENT
+   \end{description}
+
+   \printbibliography
+   \end{document}
+
+
+# ---- Additional Formatting -----
+snippet add-academic-standards "Settings for academic papers, languages (deprecated)" b
+   %----------------------------------------------------------------------------------------
+   % TYPING IN ACADEMIC AND BIBLICAL LANGUAGES
+   %----------------------------------------------------------------------------------------
+   \usepackage[maxlevel=4]{csquotes}
+   \MakeOuterQuote{"}
+   \MakeInnerQuote{´}
+
+   \usepackage[english, bidi=basic]{babel}
+   \babelprovide[import=en-US,main]{american}
+   \babelprovide[import=he, onchar=ids fonts]{hebrew}
+   \babelprovide[import=el, onchar=ids fonts]{polytonicgreek}
+   \babelprovide[import, onchar=ids fonts]{korean}
+
+   \babelfont[hebrew]{rm}[
+      Scale=0.85,
+      Lineskip=0pt,
+      Script=Hebrew
+   ]{Ezra SIL}
+   \babelfont[polytonicgreek]{rm}[
+      BoldFont={SBL Greek},
+      BoldFeatures={FakeBold=3.0}
+   ]{SBL BibLit}
+   \babelfont{rm}{Times New Roman}
+
+   \newcommand{\el}[1]{\foreignlanguage{polytonicgreek}{#1}}
+   \newcommand{\he}[1]{\smash{\foreignlanguage{hebrew}{#1}}} % "smash" makes sure it keeps line spacing
+   \newcommand{\py}[1]{\el{𝔓}\textsuperscript{#1}} % For text-critical papyrus symbols
+
+   %----------------------------------------------------------------------------------------
+   % CITATIONS AND REFERENCES
+   %----------------------------------------------------------------------------------------
+   \usepackage[
+      style=sbl,
+      sblfootnotes=true,
+      fullbibrefs=false,
+      backend=biber,
+      citepages=permit,
+      url=false,
+      doi=false,
+      hyperref=false,
+      date=year
+   ]{biblatex}
+   % \deffootnote[0.5in]{0in}{0.5in}{\textsuperscript{\thefootnotemark} } % footnote paragraph format but requires scrbook or equivalent as a docstyle
+
+   \addbibresource{~/texmf/bibtex/bib/Zotero.bib}
+   \addglobalbib{/home/tommy/texmf/bibtex/bib/Zotero.bib}
+
+   \usepackage[splitmultiplerefinindex]{bibleref}
+   \usepackage{bibleref-parse}
+   \usepackage[subject,ancient sources,modern authors]{sblidx}
+   \usepackage{bibleref-sbl}
+   \NewDocumentCommand{\bref}{s o m}{%
+      \IfBooleanTF{#1}%
+      {\pibiblechvs{#3}}%
+      {\IfValueTF{#2}%
+         {\pibiblevs{#3}}%
+         {\pibibleverse{#3}}%
+      }%
+   }
+   \renewcommand{\BRchsep}{;\ } % put semicolons inbetween bible referents
+
+   % Modularly define special citation formulas in case they need to change
+   \newcommand{\bdag}[1]{
+      \parencite*[#1]{BDAG}
+   }
+snippet add-cool-shit "QoL improvements, annotations, hyperlinks, margin notes, etc (deprecated)" b 
+   %---------------------------------------------------------------------------------------- 
+   % QUALITY OF LIFE IMPROVEMENTS & ANNOTATION SYSTEM
+   %----------------------------------------------------------------------------------------
+   \usepackage{lipsum} % Dummy text. \lipsum[1] for a paragraph 
+   \usepackage{enumitem}
+   \usepackage[dvipsnames]{xcolor}
+   \usepackage{marginnote}
+   \usepackage{setspace}
+
+   % Mark personal notes and translations (can be remove if needed)
+   \newcommand{\mytranslation}[1]{%
+      % \vspace{12pt} % comment this line to display translation, next to hide it
+      #1
+      }%
+   \newcommand{\mynotes}[1]{%
+      \textcolor{CadetBlue}{%
+         % #1 % comment/uncomment this line to hide/display the notes
+      }%
+      \ignorespaces
+   }%
+   \newcommand{\removed}[1]{\textcolor{red}{}} % hide large blocks of text
+
+   % Margin notes with layout adjustments
+   \renewcommand*{\raggedrightmarginnote}{\raggedright}
+   \renewcommand*{\marginfont}{\color{RawSienna}\ttfamily\tiny\setstretch{0.75}}
+   \renewcommand*{\marginnotevadjust}{0pt} % Safer integer assignment to shield coordinate mapping
+   \newcommand{\rmn}[1]{\marginnote{#1}}
+   \newcommand{\lmn}[1]{{\reversemarginpar\marginnote{#1}}}
+
+   % Use \mn to automatically alternate left and right
+   \newif\ifmarginright
+   \marginrighttrue % Start with \rmn first
+   \newcommand{\mn}[1]{%
+   \ifmarginright
+      \rmn{#1}%                % Use your right margin command
+      \global\marginrightfalse % Switch to left for next time
+   \else
+      \lmn{#1}%                % Use your left margin command
+      \global\marginrighttrue  % Switch to right for next time
+   \fi
+   }
+
+   % numbered paragraphs
+   \newlist{pointyparagraphs}{enumerate}{3}
+   \setlist[pointyparagraphs, 1]
+      {
+         label=(\bfseries\arabic*),
+         wide=\parindent,
+         parsep=0ex,
+         topsep=1ex
+      }
+   \newcommand\pp[1]{\item{\bfseries#1:}}
+   
+   \usepackage{scripture}
+      \scripturestyle{greek}{language=polytonicgreek}
+      \scripturestyle{TOV}{font=\sbox0,belowskip=0pt,aboveskip=0pt}
+      \scripturestyle{subsection}{noindent,font=\bfseries, aboveskip=0pt}
+
+   % Epigraphs; use with \begin{epigraph}{CITATION} TEXT \end{epigraph}
+   \makeatletter
+   \newenvironment{epigraph}[2][2em]
+   {\setlength{\@tempdima}{#1}%
+      \def\epigraph@author{#2}%
+      \parshape 1 \@tempdima \dimexpr\textwidth-2\@tempdima\relax%
+      \singlespacing
+      \itshape}
+   {\par\normalfont\hfill--\ \epigraph@author\hspace*{\@tempdima}\par\bigskip}
+   \makeatother
+
+   %----------------------------------------------------------------------------------------
+   % HYPERLINKS AND DOCUMENT CROSS-REFERENCING
+   %----------------------------------------------------------------------------------------
+   \usepackage{hyperref}
+   \hypersetup{
+      plainpages=true,      % false differentiates between page 'ii' and page '2' anchors
+      hypertexnames=true,   % Uses unique LaTeX-computed internal target names
+      colorlinks=true,      % Colors the link text instead of drawing an ugly box
+      citecolor=MidnightBlue,
+      linkcolor=MidnightBlue,
+      %allcolors=black,      % Comment to make links default colors (red/pink/etc)
+      linktoc=all           % Makes BOTH the title text and page number clickable
+   }
+   \NewCommandCopy{\defaultautoref}{\autoref} % preserve default version of autoref provided by hyperref
+   \renewcommand{\autoref}[1]{%
+      \textit{\nameref{#1}} [\pageref{#1}]%
+   }
+
+snippet commented-heading "Add Comments Seperator for Redability"
+  % -----------------
+  % -- ORIENTATION --
+  % -----------------
+
+snippet chapter-template "Start a New Chapter"
+  %  Tex Root = ../main.tex
+  \chapter{TITLE}\label{ch:SHORTTITLE} % and persuade; need to make that distinction
+    \sectionsubtitle{SUBTITLE}
+    \begin{epigraph}{AUTHOR}
+      QUOTE
+    \end{epigraph}%
+  %
+

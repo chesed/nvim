@@ -1,0 +1,205 @@
+# -- MY SNIPPETS --
+#
+snippet pointyparagraphs "List-Style Paraphraphing" b
+   \begin{pointyparagraphs}
+      \pp{${1:POINT}} $0
+   \end{pointyparagraphs}
+
+snippet b "Biblical References" b
+	\bref{${1:John 3:16}}${0}
+
+snippet bs "Biblical References (no book name)" b
+  \bref*{${1:2 Pet 3:9}}${0}
+
+# Fix This- Citation/Research needed
+snippet fixme "Annotation- Fix This" b
+ \fixthis{${1:citation needed}}
+  
+# 
+# Personal notes (in checkbox format)
+snippet notes-list "Hidable Annotations in Checklist Form" b
+    % --- NOTES --- %
+    \mynotes{\begin{description}
+      \item [${1:label}] ${2:annotation}
+      \end{description}
+    }
+#
+# Checklist for personal notes
+snippet notes-list-item-unchecked "New (unchecked) item for Checklist Annotations" b
+      \item \lbrack ${1:x,o,?}\rbrack \; ${2:text}
+#
+snippet bdag "Reference BDAG inline" b
+   \parencite*[$(1:PAGE)]{BDAG}
+#
+# -- CUSTOM LATEX SNIPPETS --
+#
+# new glossary entry
+snippet gloss "Glossary Entry"  b
+	\newglossaryentry{${1:entry}}{
+			name = {${2:name}},
+			symbol = {\ensuremath{${3:symbol}}},
+			description = {${4:description}}
+	}
+#
+
+
+# beamer frame enviornment
+snippet frame "Beamer Frame" b
+	\begin{frame}
+
+		\textbf{${1:label}} ${2:claim}
+		\vspace{.2in}
+		\pause
+
+
+	\end{frame}
+
+	%%% -------------------------------------------------------
+#
+
+# beamer item enviornment
+snippet bemit "Beamer Item" b
+	\textbf{${1:label}} ${2:claim}
+	\vspace{.2in}
+	\pause
+#
+
+
+# framed text enviornment
+snippet textbox "Text Box" b
+	\begin{tcolorbox}
+		${0}
+	\end{tcolorbox}
+#
+
+# new command
+snippet qt "New Command" b
+	\qt{${1:\forall}}{${2:\alpha}}${0}
+#
+
+# new command
+snippet qte "New Command" b
+	\qt{${1:\exists}}{${2:\alpha}}${0}
+#
+
+# new command
+snippet nc "New Command" b
+	\newcommand{${1:cmd}}[${2:opt}]{${3:realcmd}} ${0}
+#
+
+#usepackage
+snippet up "Use Package" b
+	\usepackage${1}{${2:package}} ${0}
+#
+
+# \begin{}...\end{}
+snippet begin "Begin End"
+	\begin{${1:env}}
+		${2:${VISUAL}}
+	\end{$1}${0}
+#
+
+# Align(ed)
+snippet align "Align Env" b
+	\begin{align${1:ed}}
+		\label{${2:name}}
+		${0}
+	\end{align$1}
+#
+
+# Quote
+snippet quote "Quotation" b
+	\vspace{-.1in}
+	\begin{quote}\singlespacing\small
+		${0}
+		\hfill(p.~${1})
+	\end{quote}
+	\vspace{.1in}
+#
+
+# Labelalign
+snippet labelalign "Label Align" b
+	\vspace{.05in}
+	\begin{labelalign} %\small\onehalfspacing
+		\item[${2:\it} ${3:Label:}] ${0}
+	\end{labelalign}
+	\vspace{.05in}
+#
+
+# Enumerate
+snippet enum "Enumerate" b
+	\begin{enumerate}
+		\item[${1:\it }${2}:] ${0}
+	\end{enumerate}
+#
+
+# Itemize
+snippet item "Itemize" b
+	\begin{itemize}
+		\item[${1:\it} ${2:Label:}] ${0}
+	\end{itemize}
+#
+
+#Item
+snippet i "Item"
+	\item[${1}] ${0}
+#
+
+# Cases
+snippet case "Cases" 
+	${1:LHS}=	
+	\begin{cases}
+		${2:Value}, &\text{ if } ${3:case}\\
+		${4:Value}, &\text{ otherwise.} ${5:otherwise}.
+	\end{cases}${0}
+#
+
+# Section
+snippet sct "Section" b
+  % -----------------------------------
+  % ${1:SECTION NAME}
+  % -----------------------------------
+  \section{$1} \label{sec:$1}
+  ${0}
+#
+
+# Sub Section
+snippet sbs "Sub Section" b
+	\subsection{${1:Name}} \label{sub:${2:$1}}
+		${0}
+#
+
+# Sub Sub Section
+snippet ssbs "Sub Sub Section" b
+	\subsubsection{${1:Name}} \label{sub:${2:$1}}
+		${0}
+#
+
+# Link to section with custom text
+snippet hypref "Hyperreference" b
+   \hyperref[${1:Target}]{${2:Custom Text}}
+
+#Formating text: italic, bold, underline, small capital, emphase ..
+snippet it "Italics" wi
+	\textit{${1}}${0}
+#
+
+snippet tt "Teletype" wi
+	\texttt{${1}}${0}
+#
+
+snippet bf "Bold" wi
+	\textbf{${1}}${0}
+#
+
+snippet sc "Small Caps" wi
+	\textsc{${1}}${0}
+#
+
+snippet tsub "Subscripted" i
+	\textsubscript{${1}}${0}
+#
+
+snippet tsup "Superscripted" i
+	\textsuperscript{${1}}${0}
+

@@ -1,0 +1,54 @@
+return {
+  "nvim-lualine/lualine.nvim",
+  opts = function(_, opts)
+    -- Cache table to store VimTeX results and avoid lag
+    local tex_cache = { count = 0, last_tick = -1 }
+
+    local function wordcount()
+      local ft = vim.bo.filetype
+
+      -- 1. Handle Visual Mode selections instantly
+      local wc = vim.fn.wordcount()
+      if wc.visual_words then
+        local label = wc.visual_words == 1 and " word" or " words"
+        return tostring(wc.visual_words) .. label
+      end
+
+      -- 2. Handle TeX files with cached VimTeX / texcount logic
+      if ft == "tex" then
+        -- Check if vimtex functions are fully initialized yet
+        if vim.fn.exists("*vimtex#misc#wordcount") == 1 then
+          local current_tick = vim.b.changedtick or 0
+          -- Only trigger the expensive shell call if the buffer actually changed
+          if current_tick ~= tex_cache.last_tick then
+            tex_cache.count = vim.fn["vimtex#misc#wordcount"]() or 0
+            tex_cache.last_tick = current_tick
+          end
+        else
+          -- Fallback if vimtex hasn't loaded yet for this buffer
+          tex_cache.count = wc.words or 0
+        end
+
+        local label = tex_cache.count == 1 and " word" or " words"
+        return tostring(tex_cache.count) .. label
+      end
+
+      -- 3. Fallback for regular markdown and text files
+      local words = wc.words or 0
+      local label = words == 1 and " word" or " words"
+      return tostring(words) .. label
+    end
+
+    -- Target specific filetypes for the statusline component
+    local function is_textfile()
+      local ft = vim.bo.filetype
+      return ft == "markdown" or ft == "text" or ft == "tex"
+    end
+
+    -- Add it to lualine_x section
+    table.insert(opts.sections.lualine_x, {
+      wordcount,
+      cond = is_textfile,
+    })
+  end,
+}

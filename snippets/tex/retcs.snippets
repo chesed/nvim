@@ -1,0 +1,209 @@
+# -- RETCS SPECIFIC FORMATTING --
+#
+snippet retcs-mynotes "Start a (Hidden) Notes Section" b
+  \mynotes{\begin{description}
+    \item[${1:LABEL}] $0
+  \end{description}
+
+# Exegetical Subsection
+snippet retcs-verse-subsection "RETCS EXEGESIS VERSE SUBSECTION HEADING" b
+  %% ---- EXEGESIS: ${1:BOOK} ${2:CHAPTER}:${3:VERSE} ---- %%
+  \subsection{$2:$3} \label{exegesis:$1_$2:$3} 
+  ${4:%TODO: research and footnote verse: $1 $2:$3}
+  \begin{scripture}[][style=subsection] 
+    ${5:ESV-text}
+    \end{scripture}
+  \begin{scripture}[][language=greek,noindent,style=greek]
+    ${6:Greek-text} 
+    \end{scripture}
+  \mytranslation{
+    \begin{scripture}[][noindent,style=TOV]
+    \end{scripture}} 
+  % ---- END
+  \mynotes{\begin{description}
+    \item[${7:LABEL}] $0
+  \end{description}}
+  % ***Begin introductory comments, including any comments on syntax, here. Please begin this paragraph without an indent or a run-in heading.
+  $0
+
+  % ***When commenting on a specific word or phrase from the verse, begin the paragraph with the ESV, followed by the THGNT in parentheses. If you would like to emphasize a Greek word, you may use the _GreekBold character style.
+#
+
+# Labels in "standard" format
+snippet retcs-label "RETCS Labels for Sections/Subsections Etc." b
+   \label{${1|sec,sub,ssb|}:${2:Title}:${3:BOOK CH:VS RANGE}}
+
+
+snippet retcs-phrase "RETCS EXEGESIS PHRASE" b
+	% ---------- phrase ---------
+	\subsubsection{${1:English Phrase}} (\el{${2:Greek Phrase}}):\label{phrase:$1}
+	$0
+#
+snippet retcs-chapter "RETCS CHAPTER" b
+  %Tex Root = ../main.tex
+  %\section{Section Overview}
+  %*** You may choose to write an overview of a major section of the biblical book (max. 300 words). Please keep this concise, as it will need to fit on one page. If you elect to use section overviews, please match the section breaks to those listed in the “Theological Discussion in This Commentary” table.***
+  \chapter{${1:BOOK CHVSVS}} \label{ch:$1}
+  \sectionsubtitle{SubTitle}
+  %
+  %-----------------------------------------------------
+  %-----  REDEMPTIVE FOCUS  ----------------------------
+  %-----------------------------------------------------
+  \section{Redemptive Focus} \label{sec:Redemptive Focus:$1} %  *** See author guide for detailed instructions.
+  $0
+  %
+  %-----------------------------------------------------
+  %-----  TEXT  ----------------------------------------
+  %-----------------------------------------------------
+  \section{Text}
+  % *** Please copy and paste the ESV text here, using ESV.org or biblegateway.org or Logos or similar software. You do not need to clean up formatting issues. The purpose of copying and pasting here is to help you keep track of your manuscript’s word count.
+  \begin{scripture}[$1][version=ESV,noindent] % ESV version of the text
+  \ch{1}\vs{1}THE PASSAGE
+  \end{scripture}
+  \begin{scripture}[$1 AV][version=TOV,style=TOV,noindent,aboveskip=12pt] % My own translation
+  MY TRANSLATION
+  \end{scripture}
+  %
+  %-----------------------------------------------------
+  %-----  CONTEXT  -------------------------------------
+  %-----------------------------------------------------
+  \section{Context} \label{sec:Context:$1}
+  % *** Brief discussion of the literary context, locating the section under discussion within the narrative or argument of the book as a whole
+  
+  %
+  %-----------------------------------------------------
+  %-----  STRUCTURE  -----------------------------------
+  %-----------------------------------------------------
+  \section{Structure} \label{sec:Structure:$1}
+  % *** Brief analysis of the internal structure of the section under discussion, including an outline of the section.
+  
+  %
+  %--------------------------------
+  \subsection{Thought Flow Outline}
+  \begin{scripture}[REFERENCE][version=ESV,noindent] % ESV version of the text
+  \lvl$\downarrow$ \vs{CH:VS} TEXT \\
+  \end{scripture}
+  %
+  %---------------------------
+  \subsection{Logical Outline}
+  \begin{center}\begin{tabular}{rr|l}
+  "TEXT"             & VERSES & DESCRIPTION          \\
+  "SUBORDINATE TEXT" & VERSES & \lvl\lvl DESCRIPTION \\
+  \end{tabular}\end{center}
+  %
+  %------------------------------------------------------
+  % EXEGESIS
+  %------------------------------------------------------
+  \section{Exegesis} \label{sec:exegesis:$1}
+  % *** The text underneath the chapter-verse heading, as well as the bold text in the paragraph below, must be ESV and THGNT/BHS. When using Greek or Hebrew, please either use the SBL font or apply the appropriate character style.
+  % REPLACE WITH retcs-verse-subsection
+  %
+  %------------------------------------------------------
+  % BIBLICAL AND CONFESSIONAL THEOLOGY
+  %------------------------------------------------------
+  \section{Biblical and Confessional Theology} \label{sec:Theology:$1}
+  % ***You do not need to use the subheadings “Biblical” and “Confessional”. Use sub-headings appropriate to the subject matter discussed. See the Sample Commentaries for examples.
+  %\subsection{Title} \label{sub:STorBT+Title:$1}
+  %
+  %------------------------------------------------------
+  %   PREACHING CHRIST
+  %------------------------------------------------------
+  \section{Preaching Christ} \label{sec:Preachingn Christ:$1}
+  % My pattern: fcf, Christological resolution, general application with concrete suggestions *** Official instructions: % Draw out the redemptive focus (above), now further informed by the exegesis and theological discussion, and provide guidance for how the text might be preached. Identify a fallen condition focus, the good news in the passage, and 2– 4 primary implications or applications of the text. Keep in mind implications and applications for believers and unbelievers, men, women, and children, in all stages and situations in life, and seek to maintain a global horizon.
+  
+  %
+  \subsection{FCF Title}
+  
+  %
+  \subsection{Christological Title}
+  
+  %  
+  \subsection{Application Imperative Title}
+  
+  %
+  %----------------------------------------------------------------------------------------
+  % TEXTUAL VARIANTS
+  %----------------------------------------------------------------------------------------
+  \section{Textual Variants} \label{sec:Textual Variants:$1}
+  \begin{textualcritical}
+  %\subsubheading{CH:VS GREEK} \label{ssb:Textual Variants:$1:CH:VS GREEK}
+  \end{textualcritical}
+
+
+snippet retcs-sources-checklist "Checklist of resources to use for each section" b
+   %NOTE: CRITICAL COMMENTARIES CHECKLIST
+   %TODO: [x] Bauckham (WBC) - 1983
+   %TODO: [ ] Green (Baker) - 2008
+   %TODO: [ ] Davids (PNTC) - 2006
+   %TODO: [ ] Frey (THKNT / Baylor trans.) - 2015/2018
+   %TODO: [ ] Neyrey (ABC) - 1993
+   %TODO: [ ] Witherington - 2008
+   %TODO: [ ] Schreiner (NAC) - 2003
+   %TODO: [ ] Kelly (BNTC) - 1969
+   %TODO: [ ] Reese (THNTC) - 2007
+   %TODO: [ ] Giese (CC) - 2012
+   %TODO: [ ] Moo (NIVAC) - 1997
+   %TODO: [ ] Bigg (ICC) - 1901
+   %TODO: [ ] Mayor - 1907
+   %TODO: [ ] Charles (EBC) - 2006
+   %TODO: [ ] Lucas/Green (BST) - 1995
+   %TODO: [ ] Mbuvi (NCC) - 2015
+   %TODO: [ ] Perkins (Wisdom Commentary) - 2021
+   %TODO: [ ] Vlachos (EGGNT) - 2013
+
+   %NOTE: HISTORIC/REFORMED COMMENTARIES CHECKLIST
+   %TODO: [ ] Bray (ACCS)
+   %TODO: [ ] Bede (710-715)
+   %TODO: [ ] Aquinas (1270-1273)
+   %TODO: [ ] Luther (Sermons) (1524)
+   %TODO: [ ] Calvin (1551)
+   %TODO: [ ] Marlorat (1561)
+   %TODO: [ ] Ames (1635)
+   %TODO: [ ] Dickson (1645)
+   %TODO: [ ] Nisbet (1658)
+   %TODO: [ ] Poole (1669)
+   %TODO: [ ] Witsius (1703)
+   %TODO: [ ] Mastricht (1725)
+
+   %NOTE: GOOGLE SUGGESTED HISTORIC COMMENTARIES 
+   %TODO: [ ] Didymus the Blind (Enarratio) - c. 380–390
+   %TODO: [ ] Oecumenius of Trikka (Commentaria) - c. 590
+   %TODO: [ ] Theophylact of Ohrid (Expositio) - c. 1100
+   %TODO: [ ] Oecolampadius, Johannes (Exegema) - 1527
+   %TODO: [ ] Marlorat, Augustine (Expositio) - 1561
+   %TODO: [ ] Hemmingsen, Niels (Commentarius) - 1566
+   %TODO: [ ] Simson, Archibald (Exposition) - 1632
+   %TODO: [ ] Adams, Thomas (Commentary) - 1633
+
+   %NOTE: CRUICIAL ST CHECKLIST
+   %TODO: [ ] Augstine (426)
+   %TODO: [ ] Aquinas (1274)
+   %TODO: [ ] Calvin (1559)
+   %TODO: [ ] Ursinus (1584) 
+   %TODO: [ ] Turretin (1685)
+   %TODO: [ ] Mastricht (1698)
+   %TODO: [ ] Kuyper (1892)
+   %TODO: [ ] Bavinck (1901)
+   %TODO: [ ] Murray (1982)
+   %TODO: [ ] Horton (2011)
+   %TODO: [ ] Frame (2013)
+   %TODO: [ ] Swain/Allen (2024)
+
+   %NOTE: OTHER ST SOURCES TO CONSIDER
+   %TODO: [ ] Vermigli (Loci Communes) - 1576
+   %TODO: [ ] Junius (De Vera Theologia) - 1594
+   %TODO: [ ] Polanus (Syntagma Theologiae Christianae) - 1609
+   %TODO: [ ] Wollebius (Compendium Theologiae Christianae) - 1626
+   %TODO: [ ] Maccovius (Loci Communes) - 1639
+   %TODO: [ ] Ames (Medulla Theologiae) - 1623
+   %TODO: [ ] Witsius (De Oeconomia Foederum) - 1677
+   %TODO: [ ] Marck (Compendium Theologiae Christianae) - 1686
+   %TODO: [ ] Brakel (Redelijke Godsdienst) - 1700
+   %TODO: [ ] Heppe (Reformed Dogmatics) - 1935
+   %TODO: [ ] Berkhof (Systematic Theology) - 1938
+   %TODO: [ ] Schilder (Heidelbergse Catechismus) - 1939–1951
+   %TODO: [ ] Reymond (New Systematic Theology) - 1998
+
+   %NOTE: SPECIAL WORKS
+   %NOTE: SPECIAL TOPICS
+

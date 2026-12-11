@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(touch /tmp/empty.tex)",
+      "Bash(pandoc /tmp/empty.tex -f latex -t gfm)",
+      "Bash(echo \"exit=$?\")",
+      "Read(//tmp/**)",
+      "Bash(python3 *)"
+    ]
+  }
+}

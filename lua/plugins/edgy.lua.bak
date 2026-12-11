@@ -1,0 +1,45 @@
+return {
+  "folke/edgy.nvim",
+  event = "VeryLazy",
+  -- Force this configuration to evaluate and overwrite LazyVim/other defaults
+  priority = 1000,
+  opts = function(_, opts)
+    opts.left = opts.left or {}
+
+    -- Append Outline
+    table.insert(opts.left, {
+      title = "Outline",
+      ft = "Outline",
+      pinned = true,
+      open = "Outline",
+      size = { width = 40 },
+    })
+
+    table.insert(opts.left, {
+      title = "Neo-Tree",
+      ft = "neo-tree",
+      filter = function(buf)
+        return vim.b[buf].neo_tree_source == "filesystem"
+      end,
+      open = "Neotree",
+      pinned = true,
+    })
+
+    table.insert(opts.left, {
+      title = "Todo List",
+      ft = "qf",
+      pinned = true,
+      open = "TodoQuickFix", -- Native folke/todo-comments instruction
+    })
+  end,
+  keys = {
+    {
+      "<leader>ue",
+      function()
+        require("edgy").toggle()
+      end,
+      desc = "Edgy Toggle",
+      "<leader>ue",
+    },
+  },
+}
